@@ -1,0 +1,1 @@
+JavaScript Collector project files are provided for personal security research and authorized assessment. You may modify and use the extension for those purposes. The bundled third-party libraries remain under their respective licenses in the vendor directory.

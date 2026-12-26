@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Collector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="brand-row">
+      <div class="brand-mark">JS</div>
+      <div>
+        <h1>JavaScript Collector</h1>
+        <p>Chrome authenticated-tab collector</p>
+      </div>
+    </header>
+
+    <section class="target-card">
+      <div class="eyebrow">CURRENT TAB</div>
+      <div id="targetHost" class="target-host">Checking current tab…</div>
+      <div id="targetUrl" class="target-url"></div>
+      <div class="status-line"><span id="statusDot" class="dot"></span><span id="statusText">Not recording</span></div>
+    </section>
+
+    <section class="options">
+      <div class="section-heading">Capture options</div>
+      <label class="option"><span><strong>Third-party scripts</strong><small>Include CDNs and other script hosts</small></span><input id="includeThirdParty" type="checkbox" checked></label>
+      <label class="option"><span><strong>JavaScript fetch/XHR responses</strong><small>Capture responses served as JavaScript</small></span><input id="captureFetchResponses" type="checkbox"></label>
+      <label class="option"><span><strong>Discover source maps</strong><small>Fetch same-origin .map files and embedded sources</small></span><input id="fetchSourceMaps" type="checkbox" checked></label>
+    </section>
+
+    <div class="button-stack">
+      <button id="startButton" class="button primary">Start capture</button>
+      <button id="reloadButton" class="button secondary">Start + reload tab</button>
+      <button id="stopButton" class="button danger" disabled>Stop capture</button>
+    </div>
+
+    <section id="liveStats" class="stats hidden">
+      <div><strong id="captureCount">0</strong><span>Captured records</span></div>
+      <div><strong id="captureBytes">0 B</strong><span>Stored data</span></div>
+    </section>
+
+    <footer>
+      <button id="sessionsButton" class="link-button">Sessions and exports</button>
+      <span id="message" role="status"></span>
+    </footer>
+    <p class="privacy-note">Capture is inactive until you start it. Files stay in this browser until exported or deleted.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

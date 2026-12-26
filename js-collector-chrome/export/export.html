@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Collector — Export</title>
+  <link rel="stylesheet" href="export.css">
+</head>
+<body>
+  <main class="export-shell">
+    <div class="mark">JS</div>
+    <h1>Preparing your export</h1>
+    <p id="status">Loading the selected session…</p>
+    <div class="progress-track"><div id="progress"></div></div>
+    <pre id="details"></pre>
+    <p class="note">The ZIP is generated locally in this Chrome extension page. No captured code is uploaded to a remote service.</p>
+  </main>
+  <script src="../vendor/acorn.js"></script>
+  <script src="../vendor/jszip.min.js"></script>
+  <script src="../lib/db.js"></script>
+  <script src="../lib/analyzer.js"></script>
+  <script src="export.js"></script>
+</body>
+</html>
